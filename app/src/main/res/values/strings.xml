@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Mylopaws Adoptions Assistant</string>
+    <string name="com_auth0_domain">dev-goyhh11axb3e3l7w.us.auth0.com</string>
+    <string name="com_auth0_client_id">hNHJxqfiJO0h3XJUaxTAQyiN5FCG4FtP</string>
+    <string name="com_auth0_scheme">mylopaws</string>
+</resources>
