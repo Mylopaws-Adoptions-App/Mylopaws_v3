@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 
-class ProductsActivity : AppCompatActivity() {
+class DermacareProductsActivity : AppCompatActivity() {
 
     private lateinit var productsRecycler: RecyclerView
     private lateinit var enquireBar: LinearLayout
@@ -102,7 +102,7 @@ class ProductsActivity : AppCompatActivity() {
         )
 
         productsRecycler.layoutManager = GridLayoutManager(this, 2)
-        productsRecycler.adapter = ProductsAdapter(
+        productsRecycler.adapter = DermacareProductsAdapter(
             items = products,
             onToggleSelected = { item ->
                 if (selectedItems.contains(item)) {

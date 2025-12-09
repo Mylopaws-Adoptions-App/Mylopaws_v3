@@ -30,4 +30,24 @@
         android:textStyle="bold"
         android:textColor="#808080" />
 
+    <TextView
+        android:id="@+id/tabDermacare"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Dermacare"
+        android:textSize="11sp"
+        android:textColor="#808080" />
+
+    <TextView
+        android:id="@+id/tabHealthcare"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Healthcare"
+        android:textSize="11sp"
+        android:textColor="#808080" />
+
 </LinearLayout>

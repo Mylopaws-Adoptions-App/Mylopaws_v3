@@ -8,11 +8,11 @@ import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 
-class ProductsAdapter(
+class DermacareProductsAdapter(
     private val items: List<ProductItem>,
     private val onToggleSelected: (ProductItem) -> Unit,
     private val isSelected: (ProductItem) -> Boolean
-) : RecyclerView.Adapter<ProductsAdapter.ProductViewHolder>() {
+) : RecyclerView.Adapter<DermacareProductsAdapter.ProductViewHolder>() {
 
     inner class ProductViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val image: ImageView = view.findViewById(R.id.productImage)

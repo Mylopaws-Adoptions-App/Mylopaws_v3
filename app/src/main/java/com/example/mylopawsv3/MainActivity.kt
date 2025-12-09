@@ -65,6 +65,7 @@ class MainActivity : AppCompatActivity() {
         talkButton = findViewById(R.id.talkButton)
         statusText = findViewById(R.id.statusText)
         statusText.text = "Tap the mic to talk"
+
         // Bottom bar tabs
         val tabAssistant = findViewById<TextView>(R.id.tabAssistant)
         val tabTravel = findViewById<TextView>(R.id.tabTravel)
@@ -88,11 +89,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         tabDermacare.setOnClickListener {
-            startActivity(Intent(this,cls="DermacareProductsActivity"::class.java))
+            startActivity(Intent(this, DermacareProductsActivity::class.java))
         }
 
         tabHealthcare.setOnClickListener {
-            startActivity(Intent(this, "HealthcareShopifyActivity"::class.java))
+            startActivity(Intent(this, HealthcareShopifyActivity::class.java))
         }
 
         talkButton.setOnClickListener {

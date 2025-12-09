@@ -2,7 +2,11 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    signing
+    `maven-publish`
 }
+
+version = "2025.7.0"
 
 android {
     namespace = "com.mylopawsv3"
@@ -17,6 +21,7 @@ android {
         manifestPlaceholders["auth0Domain"] = "dev-goyhh11axb3e3l7w.us.auth0.com"
         manifestPlaceholders["auth0Scheme"] = "mylopaws"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "BUY_SDK_VERSION", "\"${project.version}\"")
     }
 
     buildTypes {
@@ -29,6 +34,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -38,6 +44,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -72,4 +79,8 @@ dependencies {
     implementation("com.auth0.android:jwtdecode:2.0.1")
     implementation("com.squareup.okhttp3:okhttp:4.10.0")
     implementation("org.json:json:20231013")
+    // ✅ Shopify Buy SDK
+    implementation("com.shopify.mobilebuysdk:buy3:2025.4.1")
+    // Coroutines for async operations
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }
