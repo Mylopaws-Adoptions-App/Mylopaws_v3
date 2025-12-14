@@ -51,6 +51,7 @@ class ProductsActivity : AppCompatActivity() {
 
     private lateinit var tabAssistant: TextView
     private lateinit var tabTravel: TextView
+    private lateinit var tabDermacare: TextView
 
     private var fromPlace: Place? = null
     private var toPlace: Place? = null
@@ -95,16 +96,22 @@ class ProductsActivity : AppCompatActivity() {
 
         tabAssistant = findViewById(R.id.tabAssistant)
         tabTravel = findViewById(R.id.tabTravel)
+        tabDermacare = findViewById(R.id.tabDermacare)
 
         // Bottom tabs styling
         tabAssistant.setTextColor(android.graphics.Color.parseColor("#808080"))
         tabTravel.setTextColor(android.graphics.Color.parseColor("#691a47"))
+        tabDermacare.setTextColor(android.graphics.Color.parseColor("#691a47"))
 
         tabAssistant.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
         }
         tabTravel.setOnClickListener {
             // already here
+        }
+
+        tabDermacare.setOnClickListener {
+            startActivity(Intent(this, DermacareProductsActivity::class.java))
         }
 
         // Read user info from SharedPreferences (saved after Auth0 login)
@@ -390,7 +397,7 @@ class ProductsActivity : AppCompatActivity() {
         dialog.setView(dialogView)
         dialog.setCancelable(false)
 
-        val btnOk = dialogView.findViewById<TextView>(R.id.talkButton)
+        val btnOk = dialogView.findViewById<TextView>(R.id.successButton)
         btnOk.setOnClickListener {
             dialog.dismiss()
             // Optional: Clear the form or navigate back

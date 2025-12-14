@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
 
 // Clicking Travel opens ProductsActivity
         tabTravel.setOnClickListener {
-            startActivity(Intent(this, "ProductsActivity"::class.java))
+            startActivity(Intent(this, ProductsActivity::class.java))
         }
 
         tabDermacare.setOnClickListener {

@@ -370,6 +370,17 @@
             android:textSize="14sp"
             android:textColor="#691a47"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabDermacare"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Dermacare"
+            android:textSize="14sp"
+            android:textColor="#691a47"
+            android:textStyle="bold" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

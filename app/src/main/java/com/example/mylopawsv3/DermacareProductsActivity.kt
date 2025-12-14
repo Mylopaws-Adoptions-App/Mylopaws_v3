@@ -24,7 +24,8 @@ class DermacareProductsActivity : AppCompatActivity() {
     private lateinit var customerPhoneText: TextView
 
     private lateinit var tabAssistant: TextView
-    private lateinit var tabServices: TextView
+    private lateinit var tabTravel: TextView
+    private lateinit var tabDermacare: TextView
 
     // track selected products
     private val selectedItems = mutableSetOf<ProductItem>()
@@ -42,16 +43,22 @@ class DermacareProductsActivity : AppCompatActivity() {
         customerEmailText = findViewById(R.id.customerEmailText)
         customerPhoneText = findViewById(R.id.customerPhoneText)
         tabAssistant = findViewById(R.id.tabAssistant)
-        tabServices = findViewById(R.id.tabServices)
+        tabDermacare = findViewById(R.id.tabDermacare)
 
         // highlight current tab
         tabAssistant.setTextColor(android.graphics.Color.parseColor("#808080"))
-        tabServices.setTextColor(android.graphics.Color.parseColor("#691a47"))
+        tabTravel.setTextColor(android.graphics.Color.parseColor("#808080"))
+        tabDermacare.setTextColor(android.graphics.Color.parseColor("#691a47"))
 
         tabAssistant.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
         }
-        tabServices.setOnClickListener {
+
+        tabTravel.setOnClickListener {
+            startActivity(Intent(this, ProductsActivity::class.java))
+        }
+
+        tabDermacare.setOnClickListener {
             // already here
         }
 

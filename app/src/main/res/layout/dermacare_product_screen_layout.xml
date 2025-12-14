@@ -214,12 +214,21 @@
             android:textSize="12sp" />
 
         <TextView
-            android:id="@+id/tabServices"
+            android:id="@+id/tabTravel"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Services"
+            android:text="Travel"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tabDermacare"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Dermacare"
             android:textSize="12sp" />
     </LinearLayout>
 

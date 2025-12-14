@@ -47,13 +47,13 @@
         <activity
             android:name=".ProductsActivity"
             android:exported="false"
-            android:label="Pet Travel" />
+            android:label="Travel" />
 
         <!-- Dermacare Services -->
         <activity
             android:name=".DermacareProductsActivity"
             android:exported="false"
-            android:label="Dermacare Services" />
+            android:label="Dermacare" />
 
     </application>
 
