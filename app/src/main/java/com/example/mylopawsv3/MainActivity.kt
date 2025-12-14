@@ -70,13 +70,11 @@ class MainActivity : AppCompatActivity() {
         val tabAssistant = findViewById<TextView>(R.id.tabAssistant)
         val tabTravel = findViewById<TextView>(R.id.tabTravel)
         val tabDermacare = findViewById<TextView>(R.id.tabDermacare)
-        val tabHealthcare = findViewById<TextView>(R.id.tabHealthcare)
 
 // Highlight current tab (Assistant)
         tabAssistant.setTextColor(Color.parseColor("#691a47"))
         tabTravel.setTextColor(Color.parseColor("#808080"))
         tabDermacare.setTextColor(Color.parseColor("#808080"))
-        tabHealthcare.setTextColor(Color.parseColor("#808080"))
 
 // Clicking Assistant does nothing (we’re already here)
         tabAssistant.setOnClickListener {
@@ -90,10 +88,6 @@ class MainActivity : AppCompatActivity() {
 
         tabDermacare.setOnClickListener {
             startActivity(Intent(this, DermacareProductsActivity::class.java))
-        }
-
-        tabHealthcare.setOnClickListener {
-            startActivity(Intent(this, HealthcareShopifyActivity::class.java))
         }
 
         talkButton.setOnClickListener {

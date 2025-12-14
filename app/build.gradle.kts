@@ -2,8 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    signing
-    `maven-publish`
 }
 
 version = "2025.7.0"
@@ -28,10 +26,6 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
         }
     }
 
@@ -79,8 +73,6 @@ dependencies {
     implementation("com.auth0.android:jwtdecode:2.0.1")
     implementation("com.squareup.okhttp3:okhttp:4.10.0")
     implementation("org.json:json:20231013")
-    // ✅ Shopify Buy SDK
-    implementation("com.shopify.mobilebuysdk:buy3:2025.4.1")
     // Coroutines for async operations
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }

@@ -123,7 +123,7 @@ class ProductsActivity : AppCompatActivity() {
 
         // Header image from Supabase
         val headerImageUrl =
-            "https://wbstkukejdhsyohtuvht.supabase.co/storage/v1/object/public/Adoptions%20Assistant/app_top_header_1.png"
+            "https://wbstkukejdhsyohtuvht.supabase.co/storage/v1/object/public/Adoptions%20Assistant/Mylopaws%20Adoptions%20Assistant%20App%20Top%20Image.png"
 
         Glide.with(this)
             .load(headerImageUrl)

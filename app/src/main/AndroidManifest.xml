@@ -55,19 +55,6 @@
             android:exported="false"
             android:label="Dermacare Services" />
 
-        <!-- Healthcare Shopify Store -->
-        <activity
-            android:name=".HealthcareShopifyActivity"
-            android:exported="false"
-            android:label="Healthcare Products"
-            android:hardwareAccelerated="true" />
-
-        <!-- Product Detail -->
-        <activity
-            android:name=".HealthcareProductsDetailActivity"
-            android:exported="false"
-            android:label="Product Details" />
-
     </application>
 
 </manifest>
