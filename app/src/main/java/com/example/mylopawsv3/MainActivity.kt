@@ -1,4 +1,4 @@
-package com.mylopawsv3
+package com.mylopaws
 
 import android.Manifest
 import android.content.pm.PackageManager

@@ -1,4 +1,4 @@
-package com.mylopawsv3
+package com.mylopaws
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -101,7 +101,7 @@ class ProductsActivity : AppCompatActivity() {
         // Bottom tabs styling
         tabAssistant.setTextColor(android.graphics.Color.parseColor("#808080"))
         tabTravel.setTextColor(android.graphics.Color.parseColor("#691a47"))
-        tabDermacare.setTextColor(android.graphics.Color.parseColor("#691a47"))
+        tabDermacare.setTextColor(android.graphics.Color.parseColor("#808080"))
 
         tabAssistant.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
@@ -109,7 +109,6 @@ class ProductsActivity : AppCompatActivity() {
         tabTravel.setOnClickListener {
             // already here
         }
-
         tabDermacare.setOnClickListener {
             startActivity(Intent(this, DermacareProductsActivity::class.java))
         }
@@ -158,7 +157,7 @@ class ProductsActivity : AppCompatActivity() {
         }
 
         // "Place the booking" button
-        enquireButton.text = "Place the booking"
+        enquireButton.text = "Book with INR 250"
         enquireButton.setOnClickListener {
             val pawParentName = nameEditText.text.toString().trim()
             val pawParentPhone = phoneEditText.text.toString().trim()
@@ -197,22 +196,39 @@ class ProductsActivity : AppCompatActivity() {
             val rescue = switchRescue.isChecked
             val critical = switchCritical.isChecked
 
-            // NOW call saveBookingToSupabase INSIDE the click listener
-            saveBookingToSupabase(
-                pawparent_name = pawParentName,
-                phone = pawParentPhone,
-                fromLocation = fromLocation,
-                toLocation = toLocation,
-                travelDate = travelDate,
-                travelTime = travelTime,
-                breed = breed,
-                aggressive = aggressive,
-                rescue = rescue,
-                critical = critical,
-                pickupLat = fromPlace?.latLng?.latitude,
-                pickupLng = fromPlace?.latLng?.longitude,
-                dropLat = toPlace?.latLng?.latitude,
-                dropLng = toPlace?.latLng?.longitude
+            // ⭐ NEW: Start Razorpay Payment
+            val paymentHandler = RazorpayPaymentHandler(
+                activity = this,
+                onPaymentSuccess = { paymentId ->
+                    // Payment successful, now save booking
+                    saveBookingToSupabase(
+                        pawparent_name = pawParentName,
+                        phone = pawParentPhone,
+                        fromLocation = fromLocation,
+                        toLocation = toLocation,
+                        travelDate = travelDate,
+                        travelTime = travelTime,
+                        breed = breed,
+                        aggressive = aggressive,
+                        rescue = rescue,
+                        critical = critical,
+                        pickupLat = fromPlace?.latLng?.latitude,
+                        pickupLng = fromPlace?.latLng?.longitude,
+                        dropLat = toPlace?.latLng?.latitude,
+                        dropLng = toPlace?.latLng?.longitude,
+                        paymentId = paymentId
+                    )
+                },
+                onPaymentFailure = { error ->
+                    Toast.makeText(this, "Payment failed: $error", Toast.LENGTH_LONG).show()
+                }
+            )
+
+            paymentHandler.startPayment(
+                customerName = pawParentName,
+                customerEmail = headerEmail,
+                customerPhone = pawParentPhone,
+                orderType = "travel"
             )
         }
     }
@@ -325,8 +341,15 @@ class ProductsActivity : AppCompatActivity() {
         pickupLat: Double?,
         pickupLng: Double?,
         dropLat: Double?,
-        dropLng: Double?
+        dropLng: Double?,
+        paymentId: String
     ) {
+
+        // Generate Google Maps links
+        val pickupMapsLink = MapsLinkHelper.generateMapsLink(fromPlace)
+        val dropMapsLink = MapsLinkHelper.generateMapsLink(toPlace)
+        val directionsLink = MapsLinkHelper.generateDirectionsLink(fromPlace, toPlace)
+
         // Build JSON body
         val json = JSONObject().apply {
             put("pawparent_name", pawparent_name)
@@ -340,11 +363,21 @@ class ProductsActivity : AppCompatActivity() {
             put("rescue", rescue)
             put("critical", critical)
 
+            // ⭐ NEW: Payment information
+            put("payment_id", paymentId)
+            put("payment_amount", 250)
+            put("payment_status", "paid")
+
             // Add coordinates if available
             if (pickupLat != null) put("pickup_lat", pickupLat)
             if (pickupLng != null) put("pickup_lng", pickupLng)
             if (dropLat != null) put("drop_lat", dropLat)
             if (dropLng != null) put("drop_lng", dropLng)
+
+            // Add Google Maps links
+            if (pickupMapsLink != null) put("pickup_maps_link", pickupMapsLink)
+            if (dropMapsLink != null) put("drop_maps_link", dropMapsLink)
+            if (directionsLink != null) put("directions_link", directionsLink)
         }
 
         val mediaType = "application/json; charset=utf-8".toMediaType()

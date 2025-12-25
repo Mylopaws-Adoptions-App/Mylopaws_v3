@@ -1,4 +1,4 @@
-package com.mylopawsv3
+package com.mylopaws
 
 import org.junit.Test
 

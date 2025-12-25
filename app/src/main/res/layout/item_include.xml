@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- Check Icon -->
+    <ImageView
+        android:id="@+id/includeCheckIcon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@android:drawable/checkbox_on_background"
+        android:tint="#4CAF50"
+        android:layout_marginEnd="12dp" />
+
+    <!-- Include Text -->
+    <TextView
+        android:id="@+id/includeItemText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Medicated or regular shampoo"
+        android:textColor="#444444"
+        android:textSize="14sp" />
+
+</LinearLayout>

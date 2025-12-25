@@ -7,15 +7,15 @@ plugins {
 version = "2025.7.0"
 
 android {
-    namespace = "com.mylopawsv3"
+    namespace = "com.mylopaws"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.mylopawsv3"
+        applicationId = "com.mylopaws"
         minSdk = 24
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 33
+        versionCode = 5
+        versionName = "5.0.0"
         manifestPlaceholders["auth0Domain"] = "dev-goyhh11axb3e3l7w.us.auth0.com"
         manifestPlaceholders["auth0Scheme"] = "mylopaws"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -75,4 +75,6 @@ dependencies {
     implementation("org.json:json:20231013")
     // Coroutines for async operations
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("com.razorpay:checkout:1.6.33")
+    implementation("com.guardsquare:proguard-annotations:7.8.2")
 }

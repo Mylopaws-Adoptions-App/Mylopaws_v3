@@ -162,36 +162,131 @@
         android:layout_height="0dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="80dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/statsRow"
         app:layout_constraintBottom_toTopOf="@id/enquireBar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Enquire bar (bottom above tabs) -->
-    <LinearLayout
+    <!-- 🎨 NEW: Beautiful Cart Bar (Enhanced Design) -->
+    <androidx.cardview.widget.CardView
         android:id="@+id/enquireBar"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="56dp"
-        android:background="#691a47"
-        android:gravity="center"
-        android:orientation="horizontal"
+        android:layout_marginBottom="64dp"
         android:visibility="gone"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="12dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <TextView
-            android:id="@+id/enquireButton"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Enquire on WhatsApp"
-            android:textColor="@android:color/white"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:orientation="vertical"
+            android:background="@drawable/cart_gradient_bg"
+            android:padding="20dp">
+
+            <!-- Cart Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@android:drawable/ic_menu_add"
+                    android:tint="@android:color/white"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Your Cart"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/cartItemCount"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/cart_badge_bg"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="#691a47"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Cart Items Summary -->
+            <TextView
+                android:id="@+id/cartItemsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2 items: Shampoos (1x), Grooming (1x)"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:alpha="0.9"
+                android:layout_marginBottom="16dp"
+                android:lineSpacingExtra="2dp" />
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#40FFFFFF"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Total Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Booking Fee"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="₹250"
+                    android:textColor="@android:color/white"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Book Now Button -->
+            <TextView
+                android:id="@+id/enquireButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/cart_button_bg"
+                android:gravity="center"
+                android:text="Book Now with ₹250"
+                android:textAllCaps="false"
+                android:textColor="#691a47"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:elevation="4dp" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
     <!-- Bottom navigation tabs -->
     <LinearLayout
@@ -200,6 +295,7 @@
         android:layout_height="48dp"
         android:orientation="horizontal"
         android:background="@android:color/white"
+        android:elevation="8dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
