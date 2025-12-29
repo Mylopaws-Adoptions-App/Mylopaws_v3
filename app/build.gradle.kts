@@ -13,9 +13,9 @@ android {
     defaultConfig {
         applicationId = "com.mylopaws"
         minSdk = 24
-        targetSdk = 33
-        versionCode = 5
-        versionName = "5.0.0"
+        targetSdk = 35
+        versionCode = 8
+        versionName = "8.0.0"
         manifestPlaceholders["auth0Domain"] = "dev-goyhh11axb3e3l7w.us.auth0.com"
         manifestPlaceholders["auth0Scheme"] = "mylopaws"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -77,4 +77,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("com.razorpay:checkout:1.6.33")
     implementation("com.guardsquare:proguard-annotations:7.8.2")
+    // ML Kit Text Recognition for OCR
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    // PDF Renderer for PDF support
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
 }

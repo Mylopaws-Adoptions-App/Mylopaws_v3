@@ -24,28 +24,6 @@
         android:textColor="#666666"
         android:layout_marginBottom="24dp"/>
 
-    <!-- Phone Number Label -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Phone Number *"
-        android:textStyle="bold"
-        android:textSize="14sp"
-        android:textColor="#222222"
-        android:layout_marginBottom="8dp" />
-
-    <!-- Phone Number Input -->
-    <EditText
-        android:id="@+id/phoneEditText"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="@android:drawable/edit_text"
-        android:hint="e.g. +91-9XXXXXXXXX"
-        android:inputType="phone"
-        android:padding="12dp"
-        android:textSize="16sp"
-        android:layout_marginBottom="16dp" />
-
     <!-- Location Label -->
     <TextView
         android:layout_width="wrap_content"
@@ -70,6 +48,28 @@
         android:layout_marginBottom="24dp"
         android:drawableEnd="@android:drawable/ic_menu_mylocation"
         android:drawablePadding="8dp" />
+
+    <!-- Phone Number Label -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Phone Number *"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:textColor="#222222"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Phone Number Input -->
+    <EditText
+        android:id="@+id/phoneEditText"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@android:drawable/edit_text"
+        android:hint="e.g. +91-9XXXXXXXXX"
+        android:inputType="phone"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp" />
 
     <!-- Buttons -->
     <LinearLayout

@@ -2,42 +2,139 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/bottomBarRoot"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="72dp"
     android:orientation="horizontal"
-    android:background="@android:color/white"
-    android:padding="8dp"
-    android:elevation="8dp">
+    android:background="#FFFFFF"
+    android:elevation="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
-    <TextView
+    <!-- Assistant Tab -->
+    <LinearLayout
         android:id="@+id/tabAssistant"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
+        android:orientation="vertical"
         android:gravity="center"
-        android:text="Assistant"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textColor="#808080" />
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?android:attr/selectableItemBackground">
 
-    <TextView
+        <TextView
+            android:id="@+id/tabAssistantIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:text="💬"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:background="@drawable/tab_icon_bg"
+            android:padding="4dp" />
+
+        <TextView
+            android:id="@+id/tabAssistantLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Assistant"
+            android:textSize="11sp"
+            android:textColor="#808080" />
+    </LinearLayout>
+
+    <!-- Travel Tab -->
+    <LinearLayout
         android:id="@+id/tabTravel"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
+        android:orientation="vertical"
         android:gravity="center"
-        android:text="Travel"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textColor="#808080" />
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?android:attr/selectableItemBackground">
 
-    <TextView
+        <TextView
+            android:id="@+id/tabTravelIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:text="🚕"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:background="@drawable/tab_icon_bg"
+            android:padding="4dp" />
+
+        <TextView
+            android:id="@+id/tabTravelLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Travel"
+            android:textSize="11sp"
+            android:textColor="#808080" />
+    </LinearLayout>
+
+    <!-- Dermacare Tab -->
+    <LinearLayout
         android:id="@+id/tabDermacare"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
+        android:orientation="vertical"
         android:gravity="center"
-        android:text="Dermacare"
-        android:textSize="14sp"
-        android:textColor="#808080" />
-    
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?android:attr/selectableItemBackground">
+
+        <TextView
+            android:id="@+id/tabDermacareIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:text="🛍️"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:background="@drawable/tab_icon_bg"
+            android:padding="4dp" />
+
+        <TextView
+            android:id="@+id/tabDermacareLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Dermacare"
+            android:textSize="11sp"
+            android:textColor="#808080" />
+    </LinearLayout>
+
+    <!-- Orders Tab -->
+    <LinearLayout
+        android:id="@+id/tabOrders"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?android:attr/selectableItemBackground">
+
+        <TextView
+            android:id="@+id/tabOrdersIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:text="📋"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:background="@drawable/tab_icon_bg"
+            android:padding="4dp" />
+
+        <TextView
+            android:id="@+id/tabOrdersLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Orders"
+            android:textSize="11sp"
+            android:textColor="#808080" />
+    </LinearLayout>
+
 </LinearLayout>

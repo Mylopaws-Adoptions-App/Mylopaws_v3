@@ -13,8 +13,7 @@ class RazorpayPaymentHandler(
 ) : PaymentResultListener {
 
     companion object {
-        // Replace with your actual Razorpay Key ID
-        private const val RAZORPAY_KEY_ID = "rzp_test_YOUR_KEY_ID" // TODO: Replace this
+        private const val RAZORPAY_KEY_ID = "rzp_live_RvqbZwI15O5n56"
         private const val BOOKING_AMOUNT = 25000 // Amount in paise (250 INR = 25000 paise)
     }
 

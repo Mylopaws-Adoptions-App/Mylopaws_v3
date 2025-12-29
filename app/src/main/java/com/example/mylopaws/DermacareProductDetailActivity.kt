@@ -1,5 +1,6 @@
 package com.mylopaws
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -23,23 +24,23 @@ class DermacareProductDetailActivity : AppCompatActivity() {
     private lateinit var plusButton: TextView
 
     private var quantity = 1
-    private var productItem: ProductItem? = null
+    private var currentProductId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dermacare_detail)
 
         // Get product data from intent
-        val productId = intent.getStringExtra("PRODUCT_ID")
-        val productTitle = intent.getStringExtra("PRODUCT_TITLE")
-        val productSubtitle = intent.getStringExtra("PRODUCT_SUBTITLE")
+        currentProductId = intent.getStringExtra("PRODUCT_ID")
+        val productTitleStr = intent.getStringExtra("PRODUCT_TITLE")
+        val productSubtitleStr = intent.getStringExtra("PRODUCT_SUBTITLE")
         val productImageUrl = intent.getStringExtra("PRODUCT_IMAGE_URL")
 
         // Initialize views
         backButton = findViewById(R.id.backButton)
         productImage = findViewById(R.id.productDetailImage)
-        this.productTitle = findViewById(R.id.productDetailTitle)
-        this.productSubtitle = findViewById(R.id.productDetailSubtitle)
+        productTitle = findViewById(R.id.productDetailTitle)
+        productSubtitle = findViewById(R.id.productDetailSubtitle)
         productPrice = findViewById(R.id.productDetailPrice)
         productRating = findViewById(R.id.productDetailRating)
         productDescription = findViewById(R.id.productDetailDescription)
@@ -50,8 +51,8 @@ class DermacareProductDetailActivity : AppCompatActivity() {
         plusButton = findViewById(R.id.plusButton)
 
         // Set product data
-        this.productTitle.text = productTitle
-        this.productSubtitle.text = productSubtitle
+        productTitle.text = productTitleStr
+        productSubtitle.text = productSubtitleStr
 
         if (productImageUrl != null) {
             Glide.with(this)
@@ -61,7 +62,7 @@ class DermacareProductDetailActivity : AppCompatActivity() {
         }
 
         // Set product-specific details based on ID
-        setProductDetails(productId)
+        setProductDetails(currentProductId)
 
         // Back button
         backButton.setOnClickListener {
@@ -83,11 +84,17 @@ class DermacareProductDetailActivity : AppCompatActivity() {
             }
         }
 
-        // Add to cart
+        // Add to cart - return result to parent activity
         addButton.setOnClickListener {
+            val resultIntent = Intent().apply {
+                putExtra("PRODUCT_ID", currentProductId)
+                putExtra("QUANTITY", quantity)
+            }
+            setResult(RESULT_OK, resultIntent)
+
             Toast.makeText(
                 this,
-                "Added $quantity x $productTitle to cart",
+                "Added $quantity x $productTitleStr to cart",
                 Toast.LENGTH_SHORT
             ).show()
             finish()
@@ -96,60 +103,60 @@ class DermacareProductDetailActivity : AppCompatActivity() {
 
     private fun setProductDetails(productId: String?) {
         when (productId) {
-            "shampoo" -> {
-                productPrice.text = "₹350"
-                productRating.text = "4.8"
-                productDescription.text = "Premium pet shampoo service using high-quality, pet-safe products. Our gentle formula cleanses thoroughly while maintaining your pet's natural skin oils, leaving their coat soft, shiny, and smelling fresh."
+            "full_service" -> {
+                productPrice.text = "₹1,500"
+                productRating.text = "4.9"
+                productDescription.text = "Complete grooming package including bath, haircut, nail trimming, ear cleaning, and teeth brushing. Our professional stylists provide full-service care to keep your pet looking and feeling their best."
 
                 val includes = listOf(
-                    "Medicated or regular shampoo",
-                    "Conditioner treatment",
-                    "Gentle massage",
-                    "Complete rinse and dry",
+                    "Premium bath with medicated shampoo",
+                    "Professional haircut and styling",
+                    "Nail trimming and filing",
+                    "Ear cleaning and hygiene",
+                    "Teeth brushing",
+                    "Paw pad care and massage"
+                )
+                setupIncludesList(includes)
+            }
+            "minor_service" -> {
+                productPrice.text = "₹1,300"
+                productRating.text = "4.8"
+                productDescription.text = "Essential grooming service including bath, basic trimming, and nail care. Perfect for regular maintenance of your pet's hygiene and appearance."
+
+                val includes = listOf(
+                    "Bath with quality shampoo",
+                    "Basic trimming",
+                    "Nail clipping",
+                    "Ear cleaning",
                     "Brush out"
                 )
                 setupIncludesList(includes)
             }
-            "pet_cab" -> {
-                productPrice.text = "₹500"
-                productRating.text = "4.9"
-                productDescription.text = "Safe and comfortable pet transportation service with trained handlers. We ensure your furry friend travels stress-free with proper ventilation, safety measures, and care throughout the journey."
-
-                val includes = listOf(
-                    "Door-to-door service",
-                    "Trained pet handler",
-                    "Climate controlled vehicle",
-                    "Safety harness/crate",
-                    "Real-time tracking"
-                )
-                setupIncludesList(includes)
-            }
-            "vaccination" -> {
-                productPrice.text = "₹800"
+            "spa_bath" -> {
+                productPrice.text = "₹750"
                 productRating.text = "4.7"
-                productDescription.text = "Complete vaccination service by certified veterinarians. We follow proper immunization schedules and use high-quality vaccines to protect your pet from common diseases and ensure their long-term health."
+                productDescription.text = "Luxurious spa bath experience for your pet with premium products and gentle massage. Includes thorough cleaning and conditioning to leave your pet's coat soft and shiny."
 
                 val includes = listOf(
-                    "Vet consultation",
-                    "Age-appropriate vaccine",
-                    "Health check-up",
-                    "Vaccination certificate",
-                    "Follow-up reminders"
+                    "Premium spa shampoo",
+                    "Deep conditioning treatment",
+                    "Relaxing massage",
+                    "Complete rinse and blow dry",
+                    "Brush and de-shed"
                 )
                 setupIncludesList(includes)
             }
-            "grooming" -> {
-                productPrice.text = "₹1200"
-                productRating.text = "4.9"
-                productDescription.text = "Full grooming session by professional pet stylists. We provide comprehensive care including bathing, trimming, nail care, and styling to keep your pet looking and feeling their best."
+            "medicated_bath" -> {
+                productPrice.text = "₹1000"
+                productRating.text = "4.8"
+                productDescription.text = "Therapeutic medicated bath treatment for pets with skin conditions. Uses veterinary-approved medicated solutions to treat and soothe various skin issues while providing deep cleansing."
 
                 val includes = listOf(
-                    "Bath with premium shampoo",
-                    "Hair cut and styling",
-                    "Nail trimming and filing",
-                    "Ear cleaning",
-                    "Teeth brushing",
-                    "Paw pad care"
+                    "Veterinary-approved formula",
+                    "Treatment for skin conditions",
+                    "Anti-fungal and antibacterial",
+                    "Soothing and healing",
+                    "Professional application"
                 )
                 setupIncludesList(includes)
             }

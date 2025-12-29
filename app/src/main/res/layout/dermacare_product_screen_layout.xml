@@ -203,7 +203,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@android:drawable/ic_menu_add"
-                    android:tint="@android:color/white"
+                    app:tint="@android:color/white"
                     android:layout_marginEnd="8dp" />
 
                 <TextView
@@ -214,6 +214,17 @@
                     android:textColor="@android:color/white"
                     android:textSize="18sp"
                     android:textStyle="bold" />
+
+                <!-- Cart Close button -->
+                <ImageView
+                    android:id="@+id/closeCartButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    app:tint="@android:color/white"
+                    android:padding="6dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:layout_marginStart="8dp" />
 
                 <TextView
                     android:id="@+id/cartItemCount"
@@ -289,43 +300,13 @@
     </androidx.cardview.widget.CardView>
 
     <!-- Bottom navigation tabs -->
-    <LinearLayout
-        android:id="@+id/bottomTabs"
+    <include
+        android:id="@+id/bottomBar"
+        layout="@layout/view_bottom_bar"
         android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:background="@android:color/white"
-        android:elevation="8dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <TextView
-            android:id="@+id/tabAssistant"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Assistant"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/tabTravel"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Travel"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/tabDermacare"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Dermacare"
-            android:textSize="12sp" />
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

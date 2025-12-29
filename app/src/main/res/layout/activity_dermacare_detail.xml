@@ -127,7 +127,7 @@
                         android:id="@+id/productDetailSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="By Trusted Brands"
+                        android:text="Trusted Brands"
                         android:textColor="#666666"
                         android:textSize="14sp"
                         android:layout_marginBottom="16dp" />
